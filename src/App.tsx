@@ -1,63 +1,46 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TicketStage from "./components/TicketStage";
 import FormStage from "./components/FormStage";
-import { useState } from "react";
-
-export type FormInput = {
-  name: string | null;
-  email: string | null;
-  github: string | null;
-};
+import type { Ticket } from "./features/ticket/model";
 
 export default function App() {
-  const [avatar, setAvatar] = useState<string | null>(null);
-  const [ticket, setTicket] = useState<string | null>(null);
+  const [ticket, setTicket] = useState<Ticket | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const hasNavigated = useRef(false);
 
-  const [form, setForm] = useState<FormInput>({
-    name: null,
-    email: null,
-    github: null,
-  });
-  const [stage2, setStage2] = useState<boolean | null>(null);
-  const baseUrl = import.meta.env.BASE_URL;
+  useLayoutEffect(() => {
+    if (hasNavigated.current) heading.current?.focus();
+    document.title = ticket ? "Your ticket is ready | Coding Conf" : "Conference ticket generator | Coding Conf";
+  }, [ticket]);
 
   return (
-    <>
-      <img
-        className="fixed right-0 top-3 "
-        src={`${baseUrl}/images/pattern-squiggly-line-top.svg`}
-        alt=""
-      />
-      <img
-        className="fixed -left-4 -bottom-16 lg:hidden"
-        src={`${baseUrl}/images/pattern-squiggly-line-bottom-mobile-tablet.svg`}
-        alt=""
-      />
-
-      {/* Desktop */}
-      <img
-        className="fixed bottom-0 left-0 hidden lg:block"
-        src={`${baseUrl}/images/pattern-squiggly-line-bottom-desktop.svg`}
-        alt=""
-      />
-      <Header form={form} stage2={stage2} />
-      <main className="flex justify-center items-center flex-col mb-6 px-3 relative">
-        {stage2 ? (
-          <TicketStage ticket={ticket} form={form} avatar={avatar} />
+    <div className="site">
+      <Header />
+      <main className={`main-content${ticket ? " main-content--ticket" : ""}`}>
+        <div className="intro">
+          <h1 ref={heading} tabIndex={-1}>
+            {ticket ? (
+              <>Congrats, <span className="gradient-text">{ticket.name}!</span> Your ticket is ready.</>
+            ) : "Your Journey to Coding Conf 2025 Starts Here!"}
+          </h1>
+          <p>
+            {ticket ? (
+              <>Your ticket was generated for <span className="accent-text">{ticket.email}</span>. No email is sent in this demo.</>
+            ) : "Create your personalized ticket for Coding Conf 2025."}
+          </p>
+        </div>
+        {ticket ? (
+          <TicketStage ticket={ticket} onRestart={() => setTicket(null)} />
         ) : (
-          <FormStage
-            stage2={stage2}
-            setStage2={setStage2}
-            setTicket={setTicket}
-            setForm={setForm}
-            avatar={avatar}
-            setAvatar={setAvatar}
-            ticket={ticket}
-          />
+          <FormStage onGenerate={(generated) => {
+            hasNavigated.current = true;
+            setTicket(generated);
+          }} />
         )}
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

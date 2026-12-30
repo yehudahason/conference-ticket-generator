@@ -1,0 +1,120 @@
+.ticket-result {
+  container-type: inline-size;
+  width: min(100%, 37.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin: 1rem 0 2rem;
+}
+
+.ticket {
+  width: 100%;
+  min-height: 46.6667cqi;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 81%) minmax(0, 19%);
+  background: url("/images/pattern-ticket.svg") center / 100% 100% no-repeat;
+}
+
+.ticket-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.75rem, 4cqi, 1.5rem);
+}
+
+.ticket-event {
+  min-width: 0;
+}
+
+.ticket-logo {
+  width: min(100%, 16rem);
+  max-width: 56cqi;
+  height: auto;
+}
+
+.ticket-event p {
+  margin: 0.5rem 0 0 0;
+  font-size: clamp(0.75rem, 3cqi, 1.125rem);
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.ticket-attendee {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 3cqi, 1rem);
+  min-width: 0;
+}
+
+.ticket-avatar {
+  flex: none;
+  width: clamp(2.5rem, 13.5cqi, 5rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.625rem;
+}
+
+.ticket-attendee-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ticket-attendee h2 {
+  font-weight: 600;
+  font-size: clamp(1rem, 5cqi, 1.875rem);
+  line-height: 1.1;
+}
+
+.ticket-github {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.375rem;
+  font-size: clamp(0.75rem, 3.3cqi, 1.25rem);
+  color: var(--color-muted);
+  line-height: 1.2;
+}
+
+.ticket-github img {
+  width: clamp(0.875rem, 4cqi, 1.375rem);
+  height: auto;
+  flex: none;
+}
+
+.ticket-github span {
+  min-width: 0;
+}
+
+.ticket-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  font-size: clamp(1rem, 4.5cqi, 1.75rem);
+  font-weight: 500;
+  color: var(--color-muted);
+  padding: 0.75rem 0;
+}
+
+.secondary-button {
+  color: #fff;
+  font-size: 1.0625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  min-height: 2.75rem;
+  background: var(--surface);
+}
+
+.secondary-button:hover {
+  background: var(--surface-hover);
+}
+
+@media (forced-colors: active) {
+  .ticket { background-image: none; border: 1px solid CanvasText; border-radius: 0.75rem; }
+  .ticket-number { border-left: 1px dashed CanvasText; }
+  .secondary-button { border: 1px solid ButtonText; }
+}

@@ -1,0 +1,204 @@
+@theme {
+  --font-mono: "Inconsolata", "Courier New", monospace;
+  --color-neutral-900: #0d082d;
+  --color-neutral-800: #2c284b;
+  --color-neutral-700: #4b4869;
+  --color-neutral-500: #8784a5;
+  --color-neutral-300: #d1d0d5;
+  --color-neutral-0: #fff;
+  --color-orange-500: #f57463;
+  --color-orange-700: #e1604f;
+}
+
+:root {
+  font-family: var(--font-mono);
+  color: #fff;
+  background: #0d082d;
+  color-scheme: dark;
+  --color-muted: #d1d0d5;
+  --color-error: #ffad9f;
+  --color-focus: #fff;
+  --color-border: #a09db9;
+  --surface: rgb(255 255 255 / 8%);
+  --surface-hover: rgb(255 255 255 / 15%);
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button, input {
+  font: inherit;
+}
+
+button, label[for="avatar"] {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.site {
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem;
+}
+
+.site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("/images/pattern-squiggly-line-top.svg"),
+    url("/images/pattern-squiggly-line-bottom-mobile-tablet.svg"),
+    url("/images/pattern-circle.svg"),
+    url("/images/pattern-lines.svg"),
+    url("/images/background-mobile.png");
+  background-position: right 1.5rem, left bottom, -4rem -4rem, center top, center;
+  background-size: min(32vw, 22rem) auto, min(75vw, 33rem) auto, 12rem auto, auto 100%, cover;
+  background-repeat: no-repeat;
+}
+
+.site-header {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.brand {
+  display: block;
+  max-width: 100%;
+}
+
+.brand img {
+  width: 100%;
+  height: auto;
+}
+
+.brand-text {
+  display: none;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 57rem;
+  margin: 2.5rem auto 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.intro {
+  max-width: 56rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.intro h1 {
+  font-size: clamp(1.875rem, 4.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.intro p {
+  margin: 1.25rem auto 0;
+  color: var(--color-muted);
+  font-size: clamp(1.125rem, 2.3vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.main-content--ticket .intro p {
+  max-width: 34rem;
+}
+
+.gradient-text {
+  color: #ffad9f;
+  background: linear-gradient(90deg, #ff998b, #fff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.accent-text {
+  color: #ffad9f;
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-top: 2rem;
+  padding: 1rem 0;
+}
+
+.site-footer a {
+  color: #ffad9f;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+@media (min-width: 48rem) {
+  .site {
+    padding-inline: 2rem;
+  }
+
+  .site::before {
+    background-image:
+      url("/images/pattern-squiggly-line-top.svg"),
+      url("/images/pattern-squiggly-line-bottom-mobile-tablet.svg"),
+      url("/images/pattern-circle.svg"),
+      url("/images/pattern-lines.svg"),
+      url("/images/background-tablet.png");
+  }
+
+  .main-content--ticket {
+    gap: 3.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site::before {
+    background-image:
+      url("/images/pattern-squiggly-line-top.svg"),
+      url("/images/pattern-squiggly-line-bottom-desktop.svg"),
+      url("/images/pattern-circle.svg"),
+      url("/images/pattern-lines.svg"),
+      url("/images/background-desktop.png");
+    background-size: min(32vw, 28rem) auto, min(60vw, 52rem) auto, 15rem auto, auto 100%, cover;
+  }
+
+  .site-header {
+    padding-top: 2.5rem;
+  }
+
+  .main-content {
+    margin-top: 3.5rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .site::before { background-image: none; }
+  .gradient-text { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+  .brand img { display: none; }
+  .brand-text { display: inline; }
+  :focus-visible { outline-color: Highlight; }
+}

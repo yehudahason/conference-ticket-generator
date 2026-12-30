@@ -1,20 +1,7 @@
 export default function Footer() {
   return (
-    <footer>
-      <div className="attribution">
-        <span className="separator" aria-hidden="true">
-          {" "}
-          •{" "}
-        </span>
-        Coded by
-        <a
-          href="https://www.frontendmentor.io/profile/yehudahason"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          @Yehuda Hason
-        </a>
-      </div>
+    <footer className="site-footer">
+      Coded by <a href="https://www.frontendmentor.io/profile/yehudahason">@Yehuda Hason</a>
     </footer>
   );
 }
