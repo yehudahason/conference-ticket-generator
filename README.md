@@ -94,6 +94,3 @@ public/images/      Design assets
 ## Author
 
 Coded by [Yehuda Hason](https://github.com/yehudahason).
-
-- [Frontend Mentor](https://www.frontendmentor.io/profile/yehudahason)
-- [GitHub](https://github.com/yehudahason)
